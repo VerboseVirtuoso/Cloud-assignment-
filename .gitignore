@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Environment variables
+.env
+backend/.env
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Build scripts (not needed in repo)
+backend/convert-to-pdf.js
+backend/convert-short-pdf.js
+backend/convert-to-docx.js
+backend/generate-pdf.js
+
+# Original assignment PDFs
+CloudAssignment.pdf
+cloud_assignment.pdf
+
+# Generated HTML (intermediate)
+report/Report_Short.html
+report/Team_Report_Management_System_Report.html

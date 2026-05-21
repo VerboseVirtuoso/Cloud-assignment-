@@ -1,0 +1,14 @@
+{
+    "Name": "process-pending-documents",
+    "Description": "Triggers Lambda function to process pending corporate documents every hour",
+    "ScheduleExpression": "cron(0 * * * ? *)",
+    "State": "ENABLED",
+    "FlexibleTimeWindow": {
+        "Mode": "OFF"
+    },
+    "Target": {
+        "Arn": "arn:aws:lambda:ap-south-1:ACCOUNT_ID:function:processDocuments",
+        "RoleArn": "arn:aws:iam::ACCOUNT_ID:role/EventBridgeInvokeLambdaRole",
+        "Input": "{\"source\": \"scheduled\", \"detail-type\": \"Scheduled Document Processing\"}"
+    }
+}

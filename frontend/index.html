@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DocuVault — AWS-powered enterprise document and compliance policy management system">
+    <title>DocuVault | AWS Enterprise Policy & Document Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- ============================================================ -->
+    <!-- SIDEBAR NAVIGATION -->
+    <!-- ============================================================ -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+            </div>
+            <span class="brand-text">DocuVault</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-section="dashboard" id="nav-dashboard">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7"/>
+                    <rect x="14" y="3" width="7" height="7"/>
+                    <rect x="14" y="14" width="7" height="7"/>
+                    <rect x="3" y="14" width="7" height="7"/>
+                </svg>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-section="users" id="nav-users">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+                <span>Users</span>
+            </a>
+            <a href="#" class="nav-item" data-section="collections" id="nav-collections">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                </svg>
+                <span>Collections</span>
+            </a>
+            <a href="#" class="nav-item" data-section="documents" id="nav-documents">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                </svg>
+                <span>Documents</span>
+            </a>
+            <a href="#" class="nav-item" data-section="upload" id="nav-upload">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+                <span>Upload Document</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="aws-badge">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                </svg>
+                <span>Powered by AWS</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ============================================================ -->
+    <!-- MAIN CONTENT AREA -->
+    <!-- ============================================================ -->
+    <main class="main-content" id="mainContent">
+        <!-- TOP BAR -->
+        <header class="top-bar">
+            <div class="top-bar-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle sidebar">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12"/>
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                </button>
+                <h1 class="page-title" id="pageTitle">Dashboard</h1>
+            </div>
+            <div class="top-bar-right">
+                <div class="search-box">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                    <input type="text" placeholder="Search..." id="globalSearch">
+                </div>
+                <div class="user-avatar" id="userAvatar">
+                    <span>DV</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- ======================================================== -->
+        <!-- DASHBOARD SECTION -->
+        <!-- ======================================================== -->
+        <section class="content-section active" id="section-dashboard">
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card stat-card--primary">
+                    <div class="stat-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="statUsers">8</span>
+                        <span class="stat-label">Vault Users</span>
+                    </div>
+                </div>
+                <div class="stat-card stat-card--accent">
+                    <div class="stat-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="statCollections">5</span>
+                        <span class="stat-label">Collections</span>
+                    </div>
+                </div>
+                <div class="stat-card stat-card--success">
+                    <div class="stat-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="statDocuments">5</span>
+                        <span class="stat-label">Total Documents</span>
+                    </div>
+                </div>
+                <div class="stat-card stat-card--warning">
+                    <div class="stat-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="statPending">4</span>
+                        <span class="stat-label">Awaiting Audit</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Architecture Overview -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>System Infrastructure — AWS Native Services</h2>
+                </div>
+                <div class="card-body">
+                    <div class="arch-grid">
+                        <div class="arch-item">
+                            <div class="arch-icon arch-icon--ec2">EC2</div>
+                            <h3>Amazon EC2</h3>
+                            <p>Node.js Document Service REST APIs serving client transactions</p>
+                        </div>
+                        <div class="arch-item">
+                            <div class="arch-icon arch-icon--rds">RDS</div>
+                            <h3>Amazon RDS</h3>
+                            <p>MySQL schema mapping user directories, collections, and document indexing</p>
+                        </div>
+                        <div class="arch-item">
+                            <div class="arch-icon arch-icon--s3">S3</div>
+                            <h3>Amazon S3</h3>
+                            <p>Encrypted Object Storage housing binary assets and policy logs securely</p>
+                        </div>
+                        <div class="arch-item">
+                            <div class="arch-icon arch-icon--lambda">λ</div>
+                            <h3>AWS Lambda</h3>
+                            <p>Serverless worker estimating document word/page counts and checking health</p>
+                        </div>
+                        <div class="arch-item">
+                            <div class="arch-icon arch-icon--alb">ALB</div>
+                            <h3>Application Load Balancer</h3>
+                            <p>High availability traffic routing to scale REST APIs across availability zones</p>
+                        </div>
+                        <div class="arch-item">
+                            <div class="arch-icon arch-icon--event">EB</div>
+                            <h3>EventBridge</h3>
+                            <p>Scheduled rule automating cron alerts to trigger serverless workflows hourly</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Documents -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Recent Document Uploads</h2>
+                </div>
+                <div class="card-body">
+                    <table class="data-table" id="recentDocumentsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Uploaded By</th>
+                                <th>Collection</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#1</td>
+                                <td>Q1 Cloud Migration Roadmap</td>
+                                <td>Amit Sharma</td>
+                                <td><span class="team-badge">Standard Operating Procedures</span></td>
+                                <td><span class="status-badge status--pending">Pending</span></td>
+                                <td>2026-05-20</td>
+                            </tr>
+                            <tr>
+                                <td>#2</td>
+                                <td>Sales Data Model Audit</td>
+                                <td>Priya Patel</td>
+                                <td><span class="team-badge">Q1 Financial Audits</span></td>
+                                <td><span class="status-badge status--pending">Pending</span></td>
+                                <td>2026-05-19</td>
+                            </tr>
+                            <tr>
+                                <td>#3</td>
+                                <td>Core System Security Checklist</td>
+                                <td>Sneha Gupta</td>
+                                <td><span class="team-badge">Security & Compliance Policies</span></td>
+                                <td><span class="status-badge status--processed">Processed</span></td>
+                                <td>2026-05-18</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- USERS SECTION -->
+        <!-- ======================================================== -->
+        <section class="content-section" id="section-users">
+            <div class="section-header">
+                <h2>User Directory</h2>
+                <button class="btn btn--primary" id="btnAddUser">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"/>
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                    </svg>
+                    Add User
+                </button>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <table class="data-table" id="usersTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role Title</th>
+                                <th>Department</th>
+                                <th>Collections Collaborating</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1</td><td>Amit Sharma</td><td>amit.sharma@company.com</td><td>Software Architect</td><td>Engineering</td><td><span class="team-badge">Standard Operating Procedures</span><span class="team-badge">Devops Deployment Playbooks</span></td></tr>
+                            <tr><td>2</td><td>Priya Patel</td><td>priya.patel@company.com</td><td>Lead Analyst</td><td>Analytics</td><td><span class="team-badge">Q1 Financial Audits</span></td></tr>
+                            <tr><td>3</td><td>Rahul Verma</td><td>rahul.verma@company.com</td><td>Product Manager</td><td>Management</td><td><span class="team-badge">Standard Operating Procedures</span><span class="team-badge">Product Design Guidelines</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- COLLECTIONS SECTION -->
+        <!-- ======================================================== -->
+        <section class="content-section" id="section-collections">
+            <div class="section-header">
+                <h2>Collections & Workspaces</h2>
+                <button class="btn btn--primary" id="btnAddCollection">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"/>
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                    </svg>
+                    Add Collection
+                </button>
+            </div>
+            <div class="teams-grid" id="collectionsGrid">
+                <div class="team-card">
+                    <div class="team-card-header">
+                        <h3>Standard Operating Procedures</h3>
+                        <span class="member-count">4 collaborators</span>
+                    </div>
+                    <p class="team-desc">Company-wide standard guidelines and procedures</p>
+                    <div class="team-members">
+                        <span class="member-chip">Amit Sharma</span>
+                        <span class="member-chip member-chip--lead">Rahul Verma ★</span>
+                        <span class="member-chip">Kavita Joshi</span>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-card-header">
+                        <h3>Product Design Guidelines</h3>
+                        <span class="member-count">2 collaborators</span>
+                    </div>
+                    <p class="team-desc">Figma assets, UI/UX templates, and design guidelines</p>
+                    <div class="team-members">
+                        <span class="member-chip member-chip--lead">Neha Reddy ★</span>
+                        <span class="member-chip">Rahul Verma</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- DOCUMENTS SECTION -->
+        <!-- ======================================================== -->
+        <section class="content-section" id="section-documents">
+            <div class="section-header">
+                <h2>All Documents</h2>
+                <div class="filter-group">
+                    <select class="select-filter" id="statusFilter">
+                        <option value="all">All Audit Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="processing">Processing</option>
+                        <option value="processed">Processed</option>
+                        <option value="failed">Failed</option>
+                    </select>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <table class="data-table" id="allDocumentsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Uploaded By</th>
+                                <th>Collection</th>
+                                <th>File Name</th>
+                                <th>File Size</th>
+                                <th>Status</th>
+                                <th>Uploaded</th>
+                                <th>Audited At</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#1</td>
+                                <td>Q1 Cloud Migration Roadmap</td>
+                                <td>Amit Sharma</td>
+                                <td><span class="team-badge">Standard Operating Procedures</span></td>
+                                <td class="file-name">q1-cloud-migration.pdf</td>
+                                <td>200 KB</td>
+                                <td><span class="status-badge status--pending">Pending</span></td>
+                                <td>2026-05-20</td>
+                                <td>—</td>
+                            </tr>
+                            <tr>
+                                <td>#2</td>
+                                <td>Sales Data Model Audit</td>
+                                <td>Priya Patel</td>
+                                <td><span class="team-badge">Q1 Financial Audits</span></td>
+                                <td class="file-name">sales-analytics-audit.pdf</td>
+                                <td>150 KB</td>
+                                <td><span class="status-badge status--pending">Pending</span></td>
+                                <td>2026-05-19</td>
+                                <td>—</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- UPLOAD SECTION -->
+        <!-- ======================================================== -->
+        <section class="content-section" id="section-upload">
+            <div class="section-header">
+                <h2>Upload Asset to S3</h2>
+            </div>
+            <div class="card upload-card">
+                <div class="card-body">
+                    <form id="uploadForm" class="upload-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="documentTitle">Document Title <span class="required">*</span></label>
+                                <input type="text" id="documentTitle" placeholder="e.g., SOC2 Auditing Checkpoints" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="documentCollection">Target Collection <span class="required">*</span></label>
+                                <select id="documentCollection" required>
+                                    <option value="">Select Collection</option>
+                                    <option value="1">Standard Operating Procedures</option>
+                                    <option value="2">Product Design Guidelines</option>
+                                    <option value="3">Security & Compliance Policies</option>
+                                    <option value="4">Q1 Financial Audits</option>
+                                    <option value="5">Devops Deployment Playbooks</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="documentUser">Uploading User <span class="required">*</span></label>
+                                <select id="documentUser" required>
+                                    <option value="">Select User</option>
+                                    <option value="1">Amit Sharma</option>
+                                    <option value="2">Priya Patel</option>
+                                    <option value="3">Rahul Verma</option>
+                                    <option value="4">Sneha Gupta</option>
+                                    <option value="5">Vikram Singh</option>
+                                    <option value="6">Neha Reddy</option>
+                                    <option value="7">Arjun Kumar</option>
+                                    <option value="8">Kavita Joshi</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="documentDescription">Document Summary</label>
+                                <input type="text" id="documentDescription" placeholder="Brief summary of the document contents">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>File Upload <span class="required">*</span></label>
+                            <div class="file-drop-zone" id="fileDropZone">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="17 8 12 3 7 8"/>
+                                    <line x1="12" y1="3" x2="12" y2="15"/>
+                                </svg>
+                                <p class="drop-text">Drag & drop your document here, or <span class="browse-link">browse</span></p>
+                                <p class="drop-hint">Supports PDF, DOC, DOCX, TXT (Max 10MB)</p>
+                                <input type="file" id="documentFile" accept=".pdf,.doc,.docx,.txt" hidden>
+                                <div class="file-preview" id="filePreview" style="display:none;">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                        <polyline points="14 2 14 8 20 8"/>
+                                    </svg>
+                                    <span id="fileName"></span>
+                                    <span id="fileSize"></span>
+                                    <button type="button" id="removeFile" class="remove-file">&times;</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn--primary btn--lg" id="submitDocument">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="17 8 12 3 7 8"/>
+                                    <line x1="12" y1="3" x2="12" y2="15"/>
+                                </svg>
+                                Upload to S3 & Index
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Upload Flow Diagram -->
+            <div class="card" style="margin-top: 1.5rem;">
+                <div class="card-header">
+                    <h2>Audited Pipeline — Flow Diagram</h2>
+                </div>
+                <div class="card-body">
+                    <div class="flow-steps">
+                        <div class="flow-step">
+                            <div class="flow-number">1</div>
+                            <h4>Client Dispatch</h4>
+                            <p>Asset selected and submitted via DocuVault</p>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="flow-number">2</div>
+                            <h4>REST Gateway</h4>
+                            <p>Routed through ALB load balancing to EC2 nodes</p>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="flow-number">3</div>
+                            <h4>S3 Repository</h4>
+                            <p>Secure payload transmission to encrypted S3 bucket</p>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="flow-number">4</div>
+                            <h4>RDS Metadata</h4>
+                            <p>Index reference and audit log saved to database</p>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="flow-number">5</div>
+                            <h4>Audit Worker</h4>
+                            <p>Lambda parses, audits, and registers metadata</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============================================================ -->
+    <!-- MODAL — Add User / Add Collection -->
+    <!-- ============================================================ -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">Add New</h3>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Dynamic form content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
